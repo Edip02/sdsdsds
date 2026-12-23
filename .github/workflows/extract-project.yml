@@ -42,3 +42,5 @@ jobs:
           path: extracted-project/
           if-no-files-found: error
           retention-days: 3
+
+# Trigger a fresh extraction run.
