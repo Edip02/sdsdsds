@@ -29,7 +29,8 @@ jobs:
           ARCHIVE="Yeni klasör (3).rar"
           test -f "$ARCHIVE"
           mkdir -p extracted-project
-          7zz x -y "$ARCHIVE" -oextracted-project/
+          SEVEN_ZIP="$(command -v 7z || command -v 7zz || command -v 7zzs)"
+          "$SEVEN_ZIP" x -y "$ARCHIVE" -oextracted-project/
           echo "Extracted file count:"
           find extracted-project -type f | wc -l
           echo "Top-level entries:"
